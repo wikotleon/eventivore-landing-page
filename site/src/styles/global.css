@@ -62,14 +62,16 @@ h2 { max-width: 18ch; }
 .signup__note--error { color: var(--color-error); }
 .signup__note--done { color: var(--color-success); }
 
-/* the city: a grained well, words on five columns, the figure on seven */
+/* the city: a grained well, words on five columns, the figure reaching past its seven so the drawing, not its empty frame, fills the row */
 .well { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
 .city__stage { --hairline-plate: var(--color-paper-2); --hairline-hi: var(--color-primary); --hairline-edge: var(--color-field-edge); --hairline-mid: var(--color-line-mid); --hairline-lo: var(--color-rule); --hairline-stroke: 1.1; }
 .city__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
-.city__grid > :first-child { grid-column: 1 / span 5; }
-.city__grid > .city__stage { grid-column: 6 / -1; margin: 0; }
-.city__line { display: block; max-width: 34ch; }
+.city__grid > :first-child { grid-column: 1 / span 5; position: relative; z-index: var(--z-raised); }
+.city h2 { font-size: clamp(3rem, 6vw, 6.5rem); }
+.city__grid > .city__stage { grid-column: 6 / -1; width: 136%; margin: -24% -8% -22% -28%; }
+.city__line { display: block; max-width: 30ch; font-size: clamp(1.25rem, 0.9vw + 0.95rem, 1.75rem); line-height: 1.4; }
 .city__hint { margin: 0; }
+.city__hint > span { font-size: var(--text-md); }
 
 /* the close: the band's photograph behind the second form */
 .close { position: relative; isolation: isolate; padding-block: var(--section-gap-l); }
@@ -94,6 +96,7 @@ h2 { max-width: 18ch; }
 @media (max-width: 60rem) {
   .city__grid > :first-child, .city__grid > .city__stage,
   .footer__statement, .footer__credits { grid-column: 1 / -1; }
+  .city__grid > .city__stage { width: calc(100% + 2 * var(--gutter)); margin: -14% calc(-1 * var(--gutter)) -16%; }
   .footer__mark { grid-column: 1 / span 2; }
   .footer__legal { grid-column: 3 / -1; }
   .hero { align-items: start; min-height: auto; }
