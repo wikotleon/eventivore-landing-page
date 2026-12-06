@@ -74,11 +74,11 @@ h2 { max-width: 18ch; }
 .city__hint { margin: 0; }
 .city__hint > span { font-size: var(--text-md); }
 
-/* the close: the band's photograph behind the second form */
-.close { position: relative; isolation: isolate; padding-block: var(--section-gap-l); }
-.close__photo { position: absolute; inset: 0; z-index: 0; margin: 0; }
-.close::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(to bottom, var(--color-paper) 0%, transparent 22%, transparent 78%, var(--color-paper) 100%), linear-gradient(to right, var(--color-paper) 0%, var(--color-scrim) 45%, transparent 85%); }
-.close__copy { position: relative; z-index: 3; }
+/* the close: the doors on seven columns, mirrored against the city above, the second form beside them */
+.close { padding-block: var(--section-gap-s) var(--section-gap); overflow-x: clip; }
+.close__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
+.close__grid > .doors__stage { grid-column: 1 / span 7; width: 115%; margin: -10% 0 -10% -15%; --hairline-plate: var(--color-paper); --hairline-hi: var(--color-primary); --hairline-edge: var(--color-field-edge); --hairline-mid: var(--color-line-mid); --hairline-lo: var(--color-rule); --hairline-stroke: 1.1; }
+.close__grid > :last-child { grid-column: 8 / -1; position: relative; z-index: var(--z-raised); }
 .close__line { display: block; max-width: 36ch; }
 
 /* footer: one closing line large, the small print beneath */
@@ -87,8 +87,6 @@ h2 { max-width: 18ch; }
 .footer__statement { grid-column: 1 / span 8; margin: 0; font-family: var(--font-display); font-weight: 200; font-size: var(--text-statement); line-height: 1.02; text-transform: uppercase; max-width: none; }
 .footer__mark { grid-column: 1 / span 1; width: auto; height: 40px; }
 .footer__legal { grid-column: 2 / span 3; margin: 0; }
-.footer__credits { grid-column: 5 / -1; margin: 0; max-width: none; }
-.footer__credits a { color: var(--color-ink-2); }
 
 @media (prefers-reduced-motion: reduce) {
   .bite-word { transition: none; }
@@ -96,7 +94,10 @@ h2 { max-width: 18ch; }
 
 @media (max-width: 60rem) {
   .city__grid > :first-child, .city__grid > .city__stage,
-  .footer__statement, .footer__credits { grid-column: 1 / -1; }
+  .footer__statement { grid-column: 1 / -1; }
+  .close__grid > .doors__stage, .close__grid > :last-child { grid-column: 1 / -1; }
+  .close__grid > :last-child { order: -1; }
+  .close__grid > .doors__stage { width: calc(100% + 2 * var(--gutter)); margin: -8% calc(-1 * var(--gutter)) -10%; }
   .city__grid > .city__stage { width: calc(100% + 2 * var(--gutter)); margin: -14% calc(-1 * var(--gutter)) -16%; }
   .footer__mark { grid-column: 1 / span 2; }
   .footer__legal { grid-column: 3 / -1; }

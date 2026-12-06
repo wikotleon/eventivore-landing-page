@@ -2,10 +2,8 @@ import {VStack} from '@astryxdesign/core/Layout';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {WaitlistForm} from './components/WaitlistForm';
-import {HairlineCity} from './components/HairlineCity';
+import {HairlineFigure} from './components/HairlineFigure';
 import {HeroBite} from './components/HeroBite';
-
-const BAND_PHOTO = '/photos/lights-2011-04-24-by-ian-t-mcfarland-1920.jpg';
 
 function Nav() {
   return (
@@ -30,7 +28,7 @@ function City() {
           <Text type="large" weight="normal" color="secondary" display="block"><span className="city__line">Search one city or any city. Venues across the world, not only yours.</span></Text>
           <p className="city__hint"><Text type="supporting" color="secondary">Move across the block to drop the pin</Text></p>
         </VStack>
-        <HairlineCity />
+        <HairlineFigure name="city" className="city__stage" label="A city block of venues and the Eventivore pin" />
       </section>
     </section>
   );
@@ -39,10 +37,8 @@ function City() {
 function Close() {
   return (
     <section className="close" id="join" aria-labelledby="join-title">
-      <figure className="close__photo" data-slot="close">
-        <img src={BAND_PHOTO} width="1920" height="1534" alt="" loading="lazy" style={{objectPosition: '55% 40%'}} />
-      </figure>
-      <section className="close__copy container">
+      <section className="close__grid container">
+        <HairlineFigure name="doors" className="doors__stage" label="A venue's double doors with the Eventivore pin first in the queue" />
         <VStack gap={6} hAlign="start">
           <Heading level={2} id="join-title">Be first through the doors</Heading>
           <Text type="large" weight="normal" color="primary" display="block"><span className="close__line">One email on launch day, and nothing before it</span></Text>
@@ -60,11 +56,6 @@ function Footer() {
         <p className="footer__statement">Hungry for experiences</p>
         <img className="footer__mark" src="/brand/eventivore-mark.png" width="105" height="128" alt="" loading="lazy" />
         <p className="footer__legal"><Text type="supporting" color="secondary">© 2026 Eventivore</Text></p>
-        <p className="footer__credits">
-          <Text type="supporting" color="secondary">
-            Photographs: <a href="https://commons.wikimedia.org/wiki/File:Lights_(2011-04-24_by_Ian_T._McFarland).jpg">Ian T. McFarland</a> (CC BY-SA 2.0), via Wikimedia Commons, printed in black and white.
-          </Text>
-        </p>
       </section>
     </footer>
   );
