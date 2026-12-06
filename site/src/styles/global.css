@@ -68,7 +68,8 @@ h2 { max-width: 18ch; }
 .city__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
 .city__grid > :first-child { grid-column: 1 / span 5; position: relative; z-index: var(--z-raised); }
 .city h2 { font-size: clamp(3rem, 6vw, 6.5rem); }
-.city__grid > .city__stage { grid-column: 6 / -1; width: 136%; margin: -24% -8% -22% -28%; }
+.city { overflow-x: clip; }
+.city__grid > .city__stage { grid-column: 6 / -1; width: 136%; margin: -36% -16% -10% -20%; }
 .city__line { display: block; max-width: 30ch; font-size: clamp(1.25rem, 0.9vw + 0.95rem, 1.75rem); line-height: 1.4; }
 .city__hint { margin: 0; }
 .city__hint > span { font-size: var(--text-md); }
