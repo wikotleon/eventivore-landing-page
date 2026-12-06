@@ -1,11 +1,3 @@
-/* Hallmark · shape: Marquee Hero · genre: atmospheric · theme: Darkroom (deal 2/3, seed eventivore-pre-launch-waitlist-ticket-e275·3fe52e3b·2026-12-06·r0) · job: subscribe · draw: 7ff179
- * hero: Ledge (the bitten headline is the picture) · nav: floating bar · footer: statement (swapped from index columns: no sitemap) · imagery: photographs, library 1, mono, at the close only · signature: the bitten pin, the only colour, as the dot of the question mark · darkroom: brand (pin orange safelight, Eventivore palette)
- * axes: dark/display-condensed/chromatic-orange · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R5 V4 · weakest: S, a waitlist page could be anyone's; the brand's own pin landing on the crowd, and on the city figure, is the move only Eventivore has; the feed, sport and how-it-works sections were cut at the user's request until there is real data */
-/* Hallmark · waive 80 · the Hairline city figure, labelled and answering the pointer · the user picked this pin on a city block of venues as the page's interactive drawing */
-/* Hallmark · waive 39b · the 24px box is the bare input inside the Astryx lg TextInput control box of 48px · the painted email field stands 48px tall beside the 48px waitlist button */
-/* Hallmark · dismissed 77 · four sections is the user's call: the feed, sport and how-it-works sections wait for real listing data */
-/* Hallmark · dismissed 54 · every aria-labelledby points at an Astryx Heading, which renders a real h2 in the page */
 @import url("./tokens.css");
 @import url("./base.css");
 

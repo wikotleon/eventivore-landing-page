@@ -54,7 +54,7 @@ export function WaitlistForm({help, source}: {help: string; source: string}) {
   }
 
   return (
-    <form ref={form} className="signup" data-endpoint={ENDPOINT} noValidate onSubmit={submit}>
+    <form ref={form} className="signup" noValidate onSubmit={submit}>
       <span className="signup__row">
         <TextInput
           type="email"

@@ -39,7 +39,7 @@ function City() {
 function Close() {
   return (
     <section className="close" id="join" aria-labelledby="join-title">
-      <figure className="close__photo" data-slot="close" data-alt="A band on a small stage, lit from behind">
+      <figure className="close__photo" data-slot="close">
         <img src={BAND_PHOTO} width="1920" height="1534" alt="" loading="lazy" style={{objectPosition: '55% 40%'}} />
       </figure>
       <section className="close__copy container">
@@ -60,7 +60,7 @@ function Footer() {
         <p className="footer__statement">Hungry for experiences</p>
         <img className="footer__mark" src="/brand/eventivore-mark.png" width="105" height="128" alt="" loading="lazy" />
         <p className="footer__legal"><Text type="supporting" color="secondary">© 2026 Eventivore</Text></p>
-        <p className="footer__credits" data-credits>
+        <p className="footer__credits">
           <Text type="supporting" color="secondary">
             Photographs: <a href="https://commons.wikimedia.org/wiki/File:Lights_(2011-04-24_by_Ian_T._McFarland).jpg">Ian T. McFarland</a> (CC BY-SA 2.0), via Wikimedia Commons, printed in black and white.
           </Text>
