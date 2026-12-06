@@ -1,0 +1,112 @@
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root { --nav-h: 64px; }
+::selection { background: color-mix(in oklab, var(--color-secondary) 40%, transparent); }
+body { background: var(--color-paper); }
+
+/* Darkroom's voice on the Astryx headings: hairline capitals */
+h1, h2 { text-transform: uppercase; line-height: 1.02; }
+h1 { font-size: var(--text-hero); max-width: 14ch; }
+h2 { max-width: 18ch; }
+
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* nav: a floating bar on a blur over the canvas, square like the theme; the pin and the wordmark centred on each other */
+.nav { position: fixed; inset-inline: 0; top: var(--space-md); z-index: var(--z-sticky-nav); padding-inline: var(--gutter); }
+.nav__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); max-width: calc(var(--container) - 2 * var(--gutter)); min-height: var(--nav-h); margin-inline: auto; padding-inline: var(--space-lg); white-space: nowrap; background: color-mix(in oklab, var(--color-paper) 70%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); outline: 1px solid color-mix(in oklab, var(--color-ink) 10%, transparent); outline-offset: -1px; }
+.nav__bar a { color: var(--color-ink); }
+.nav__home { display: inline-flex; align-items: center; gap: var(--space-xs); flex-shrink: 0; }
+.nav__mark { width: auto; height: 32px; }
+.nav__wordmark { width: auto; height: 20px; }
+
+/* grain: the theme's speck texture on a ground or a well, never over a picture */
+.grained, .well { position: relative; isolation: isolate; }
+.grained::after, .well::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: var(--grain); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0 / 200px 200px; }
+
+/* the hero: the bitten headline is the picture */
+.hero { display: grid; align-items: center; min-height: 100dvh; padding-block: calc(var(--nav-h) + var(--space-2xl)) var(--space-2xl); }
+.hero__copy { width: 100%; }
+.hero__lead { display: block; max-width: 40ch; }
+
+/* each word takes the logo's three-scallop bite from its cap line where the pointer crosses it */
+@property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.hero--bite { align-items: end; min-height: calc(100dvh - var(--space-2xl) - var(--space-md)); }
+.bite-head { margin: 0; max-width: none; font-size: clamp(3.75rem, 13vw, 12.5rem); line-height: 1; }
+.bite-head__line { display: block; }
+.bite-word {
+  display: inline-block; --r: 0px; --bx: 50%; --by: 0.17em;
+  --bite: transparent calc(var(--r) - 0.5px), var(--color-ink) var(--r);
+  -webkit-mask: radial-gradient(circle at calc(var(--bx) - var(--r) * 1.15) calc(var(--by) - var(--r) * 0.45), var(--bite)), radial-gradient(circle at var(--bx) var(--by), var(--bite)), radial-gradient(circle at calc(var(--bx) + var(--r) * 1.15) calc(var(--by) + var(--r) * 0.45), var(--bite));
+  -webkit-mask-composite: source-in;
+  mask: radial-gradient(circle at calc(var(--bx) - var(--r) * 1.15) calc(var(--by) - var(--r) * 0.45), var(--bite)), radial-gradient(circle at var(--bx) var(--by), var(--bite)), radial-gradient(circle at calc(var(--bx) + var(--r) * 1.15) calc(var(--by) + var(--r) * 0.45), var(--bite));
+  mask-composite: intersect;
+  transition: --r 600ms var(--ease-out);
+}
+.bite-word[data-rest] { --bx: 86%; }
+.bite-word.is-bitten { --r: 0.16em; transition-duration: var(--dur-short); }
+.bite-q { position: relative; display: inline-block; margin-left: 0.05em; }
+.bite-q__hook { display: inline-block; clip-path: inset(0 0 0.4em 0); }
+.bite-q__pin { position: absolute; left: 50%; bottom: 0.2em; width: auto; height: 0.16em; transform: translateX(-50%); }
+
+/* the waitlist form, in the hero and at the close */
+.signup { width: min(100%, 36rem); }
+.signup__row { display: flex; align-items: flex-start; gap: var(--space-xs); }
+.signup__field { flex: 1; min-width: 0; }
+.signup button { white-space: nowrap; flex-shrink: 0; transition: transform var(--dur-micro) var(--ease-out); }
+.signup button:active { transform: translateY(1px); }
+.signup button:disabled, .signup button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.nav__bar a:active, .footer a:active { color: var(--color-primary-press); }
+.signup__note { min-height: 1lh; margin: var(--space-xs) 0 0; color: var(--color-muted); }
+.signup__note--error { color: var(--color-error); }
+.signup__note--done { color: var(--color-success); }
+
+/* the city: a grained well, words on five columns, the figure reaching past its seven so the drawing, not its empty frame, fills the row */
+.well { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
+.city__stage { --hairline-plate: var(--color-paper-2); --hairline-hi: var(--color-primary); --hairline-edge: var(--color-field-edge); --hairline-mid: var(--color-line-mid); --hairline-lo: var(--color-rule); --hairline-stroke: 1.1; }
+.city__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
+.city__grid > :first-child { grid-column: 1 / span 5; position: relative; z-index: var(--z-raised); }
+.city h2 { font-size: clamp(3rem, 6vw, 6.5rem); }
+.city { overflow-x: clip; }
+.city__grid > .city__stage { grid-column: 6 / -1; width: 136%; margin: -36% -16% -10% -20%; }
+.city__line { display: block; max-width: 30ch; font-size: clamp(1.25rem, 0.9vw + 0.95rem, 1.75rem); line-height: 1.4; }
+.city__hint { margin: 0; }
+.city__hint > span { font-size: var(--text-md); }
+
+/* the close: the doors on seven columns, mirrored against the city above, the second form beside them */
+.close { padding-block: var(--section-gap-s) var(--section-gap); overflow-x: clip; }
+.close__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: center; }
+.close__grid > .doors__stage { grid-column: 1 / span 7; width: 115%; margin: -10% 0 -10% -15%; --hairline-plate: var(--color-paper); --hairline-hi: var(--color-primary); --hairline-edge: var(--color-field-edge); --hairline-mid: var(--color-line-mid); --hairline-lo: var(--color-rule); --hairline-stroke: 1.1; }
+.close__grid > :last-child { grid-column: 8 / -1; position: relative; z-index: var(--z-raised); }
+.close__line { display: block; max-width: 36ch; }
+
+/* footer: one closing line large, the small print beneath */
+.footer { padding-block: var(--section-gap-s) var(--space-xl); border-top: 1px solid var(--color-rule); }
+.footer__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); align-items: end; }
+.footer__statement { grid-column: 1 / span 8; margin: 0; font-family: var(--font-display); font-weight: 200; font-size: var(--text-statement); line-height: 1.02; text-transform: uppercase; max-width: none; }
+.footer__mark { grid-column: 1 / span 1; width: auto; height: 40px; }
+.footer__legal { grid-column: 2 / span 3; margin: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bite-word { transition: none; }
+}
+
+@media (max-width: 60rem) {
+  .city__grid > :first-child, .city__grid > .city__stage,
+  .footer__statement { grid-column: 1 / -1; }
+  .close__grid > .doors__stage, .close__grid > :last-child { grid-column: 1 / -1; }
+  .close__grid > :last-child { order: -1; }
+  .close__grid > .doors__stage { width: calc(100% + 2 * var(--gutter)); margin: -8% calc(-1 * var(--gutter)) -10%; }
+  .city__grid > .city__stage { width: calc(100% + 2 * var(--gutter)); margin: -14% calc(-1 * var(--gutter)) -16%; }
+  .footer__mark { grid-column: 1 / span 2; }
+  .footer__legal { grid-column: 3 / -1; }
+  .hero { align-items: start; min-height: auto; }
+}
+
+@media (max-width: 40rem) {
+  .signup__row { flex-direction: column; align-items: stretch; }
+  .nav__bar { padding-inline: var(--space-md); }
+  .nav__mark { height: 28px; }
+  .nav__wordmark { height: 17px; }
+}
