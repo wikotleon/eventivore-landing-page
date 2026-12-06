@@ -32,7 +32,7 @@ h2 { max-width: 18ch; }
 
 /* each word takes the logo's three-scallop bite from its cap line where the pointer crosses it */
 @property --r { syntax: "<length>"; inherits: false; initial-value: 0px; }
-.hero--bite { align-items: end; min-height: calc(100dvh - var(--space-2xl)); }
+.hero--bite { align-items: end; min-height: calc(100dvh - var(--space-2xl) - var(--space-md)); }
 .bite-head { margin: 0; max-width: none; font-size: clamp(3.75rem, 13vw, 12.5rem); line-height: 1; }
 .bite-head__line { display: block; }
 .bite-word {
